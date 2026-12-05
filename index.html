@@ -75,7 +75,7 @@
 
   <section class="action-buttons">
     <a href="expansion.html"><img src="images/button-expand.jpg" alt="Expand the Syndicate" loading="lazy"></a>
-    <a href="discord.html"><img id="discord-btn" alt="Want to join an organized & active community - SHADOW*SYNDICATE §уи" loading="lazy"></a>
+    <a href="discord.html"><img src="images/discord-sneakpeek.jpg" alt="Want to join an organized & active community - SHADOW*SYNDICATE §уи" loading="lazy"></a>
   </section>
 
   <section id="about">
@@ -98,35 +98,35 @@
     <p style="margin-bottom:1.5rem; color: var(--muted);">See the activity, organization, and progression that makes SHADOW*SYNDICATE stand out. The family just keeps getting bigger.</p>
     <div class="gallery">
       <div class="gallery-item">
-        <img id="img-activity" alt="Shadow Syndicate Discord server activity" src="" loading="lazy">
+        <img src="images/activity.b64" alt="Shadow Syndicate Discord server activity" loading="lazy">
         <div class="gallery-caption">
           <h3>Showing Activity</h3>
           <p>Active community with 110+ members. Channels for applications, promotions, announcements, and more.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-community" alt="Community chat" src="" loading="lazy">
+        <img src="images/community.b64" alt="Community chat" loading="lazy">
         <div class="gallery-caption">
           <h3>Community Chat</h3>
           <p>On our server. The family just keeps getting bigger!</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-roles" alt="Organized server with clear roles" src="" loading="lazy">
+        <img src="images/roles.b64" alt="Organized server with clear roles" loading="lazy">
         <div class="gallery-caption">
           <h3>Want an Organized Server?</h3>
           <p>Clear clan membership roles. From Prospect to Official Member.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-legacy" alt="Building your legacy" src="" loading="lazy">
+        <img src="images/legacy.b64" alt="Building your legacy" loading="lazy">
         <div class="gallery-caption">
           <h3>On Your Way Up the Ranks</h3>
           <p>Build your legacy. Share your highlights and climb the ranks.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-hof" alt="Hall of Fame" src="" loading="lazy">
+        <img src="images/hof.b64" alt="Hall of Fame" loading="lazy">
         <div class="gallery-caption">
           <h3>Hall of Fame</h3>
           <p>Not every legend is forgotten. Some become immortal.</p>
@@ -255,53 +255,5 @@
     <p>SHADOW*SYNDICATE §уи • Call of Duty: Mobile</p>
     <p style="margin-top:0.4rem;">Clan Hub</p>
   </footer>
-
-  <script>
-    const imageMap = {
-      'img-activity': 'images/activity.b64',
-      'img-community': 'images/community.b64',
-      'img-roles': 'images/roles.b64',
-      'img-legacy': 'images/legacy.b64',
-      'img-hof': 'images/hof.b64',
-      'discord-btn': 'images/discord-button.b64'
-    };
-
-    async function loadImage(id, path) {
-      try {
-        const res = await fetch(path);
-        if (!res.ok) throw new Error('Network response was not ok');
-        const text = await res.text();
-        const img = document.getElementById(id);
-        if (img && text) {
-          img.src = 'data:image/jpeg;base64,' + text.trim();
-        }
-      } catch (e) {
-        console.error('Failed to load', path, e);
-      }
-    }
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const img = entry.target;
-            const id = img.id;
-            const path = imageMap[id];
-            if (path) {
-              loadImage(id, path);
-              obs.unobserve(img);
-            }
-          }
-        });
-      }, { rootMargin: '200px' });
-
-      Object.keys(imageMap).forEach(id => {
-        const img = document.getElementById(id);
-        if (img) observer.observe(img);
-      });
-    } else {
-      Object.entries(imageMap).forEach(([id, path]) => loadImage(id, path));
-    }
-  </script>
 </body>
 </html>
