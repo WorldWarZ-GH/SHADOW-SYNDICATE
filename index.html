@@ -46,7 +46,7 @@
     .gallery-caption { padding: 1rem 1.25rem; }
     .gallery-caption h3 { margin-bottom: 0.4rem; font-size: 1.05rem; }
     .gallery-caption p { color: var(--muted); font-size: 0.95rem; }
-    .creator-header { width: 100%; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #333; }
+    .section-header { width: 100%; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #333; }
   </style>
 </head>
 <body>
@@ -74,7 +74,7 @@
   </section>
 
   <section class="action-buttons">
-    <a href="expansion.html"><img src="images/button-expand.jpg" alt="Expand the Syndicate"></a>
+    <a href="expansion.html"><img id="expand-btn" alt="Expand the Syndicate"></a>
     <a href="discord.html"><img id="discord-btn" alt="Want to join an organized & active community - SHADOW*SYNDICATE §уи"></a>
   </section>
 
@@ -192,6 +192,7 @@
 
   <section id="mergers">
     <h2>Mergers</h2>
+    <img id="mergers-header" class="section-header" alt="Mergers - SHADOW*SYNDICATE">
     <div class="card">
       <p>Interested in merging your clan or group with SHADOW*SYNDICATE? We consider serious, active groups that share our competitive goals.</p>
       <ul>
@@ -206,7 +207,7 @@
 
   <section id="creator">
     <h2>Content Creator</h2>
-    <img id="creator-header" class="creator-header" alt="We're Recruiting Content Creators - SHADOW*SYNDICATE">
+    <img id="creator-header" class="section-header" alt="We're Recruiting Content Creators - SHADOW*SYNDICATE">
     <div class="card">
       <p>Create content for SHADOW*SYNDICATE — highlights, montages, stream recaps, TikToks, YouTube, etc. We support creators who rep the clan.</p>
       <ul>
@@ -274,6 +275,7 @@
     loadImage('img-hof', 'images/hof.b64');
     loadImage('discord-btn', 'images/discord-button.b64');
     loadImage('creator-header', 'images/content-creator-header.b64');
+    loadImage('mergers-header', 'images/mergers-header.b64');
   </script>
 </body>
 </html>
