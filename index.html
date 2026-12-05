@@ -4,184 +4,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shadow Syndicate | CODM Clan Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0a0a0a;
-      --card: #141414;
+      --card: #1a0a2a;
       --text: #e8e8e8;
-      --muted: #a0a0a0;
-      --accent: #4ade80;
-      --accent-dark: #166534;
+      --muted: #b0a0c0;
+      --accent: #a855f7;
+      --accent-dark: #6b21a8;
+      --neon-blue: #22d3ee;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      background: rgba(10,10,10,0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #222;
-      z-index: 100;
-    }
-    nav {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .logo {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      font-size: 1.1rem;
-    }
-    .nav-links {
-      display: flex;
-      gap: 1.1rem;
-      list-style: none;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.88rem;
-    }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { position: sticky; top: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #222; z-index: 100; }
+    nav { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .logo { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 0.15em; font-size: 1.1rem; }
+    .nav-links { display: flex; gap: 1.1rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.88rem; }
     .nav-links a:hover { color: var(--accent); }
-    .hero {
-      text-align: center;
-      padding: 5rem 1.5rem 3rem;
-      background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 70%);
-    }
-    .hero h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2.2rem, 7vw, 4.5rem);
-      letter-spacing: 0.18em;
-      margin-bottom: 0.75rem;
-    }
+    .hero { text-align: center; padding: 5rem 1.5rem 3rem; background: radial-gradient(circle at center, #1a0a2a 0%, #0a0a0a 70%); }
+    .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2.2rem, 7vw, 4.5rem); letter-spacing: 0.18em; margin-bottom: 0.75rem; }
     .hero p { font-size: 1.15rem; color: var(--muted); margin-bottom: 1.25rem; }
-    .status {
-      background: var(--accent-dark);
-      color: var(--accent);
-      padding: 0.5rem 1.25rem;
-      border-radius: 999px;
-      font-weight: 600;
-      display: inline-block;
-    }
-    .quick-links {
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-    .quick-links a {
-      background: #1a1a1a;
-      border: 1px solid #333;
-      color: var(--text);
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.85rem;
-    }
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-    }
-    h2 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.75rem;
-      margin-bottom: 1.25rem;
-    }
+    .status { background: var(--accent-dark); color: var(--accent); padding: 0.5rem 1.25rem; border-radius: 999px; font-weight: 600; display: inline-block; }
+    .quick-links { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+    .quick-links a { background: #1a1a1a; border: 1px solid #333; color: var(--text); padding: 0.55rem 1.1rem; border-radius: 8px; text-decoration: none; font-size: 0.85rem; }
+    .action-buttons { text-align: center; padding: 2rem 1rem; }
+    .action-buttons a { display: inline-block; max-width: 480px; margin: 1rem; text-decoration: none; }
+    .action-buttons img { width: 100%; border-radius: 12px; border: 1px solid #333; }
+    section { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+    h2 { font-family: 'Orbitron', sans-serif; font-size: 1.75rem; margin-bottom: 1.25rem; }
     h3 { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; margin-bottom: 0.6rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid #222;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    a.btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #0a0a0a;
-      padding: 0.7rem 1.4rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      margin-top: 0.75rem;
-    }
+    .card { background: var(--card); border: 1px solid #222; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    a.btn { display: inline-block; background: var(--accent); color: #0a0a0a; padding: 0.7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; }
     ul, ol { margin-top: 0.75rem; padding-left: 1.25rem; }
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: var(--muted);
-      border-top: 1px solid #222;
-      font-size: 0.9rem;
-    }
-    .social-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-    .social-links a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-    .gallery-item {
-      background: var(--card);
-      border: 1px solid #222;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .gallery-item img {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 500px;
-      object-fit: contain;
-      background: #000;
-    }
-    .gallery-caption {
-      padding: 1rem 1.25rem;
-    }
-    .gallery-caption h3 {
-      margin-bottom: 0.4rem;
-      font-size: 1.05rem;
-    }
-    .gallery-caption p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); border-top: 1px solid #222; font-size: 0.9rem; }
+    .social-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+    .social-links a { color: var(--accent); text-decoration: none; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .gallery-item { background: var(--card); border: 1px solid #222; border-radius: 12px; overflow: hidden; }
+    .gallery-item img { width: 100%; height: auto; display: block; max-height: 500px; object-fit: contain; background: #000; }
+    .gallery-caption { padding: 1rem 1.25rem; }
+    .gallery-caption h3 { margin-bottom: 0.4rem; font-size: 1.05rem; }
+    .gallery-caption p { color: var(--muted); font-size: 0.95rem; }
   </style>
 </head>
 <body>
   <header>
     <nav>
-      <div class="logo">SHADOW SYNDICATE</div>
+      <div class="logo">SHADOW*SYNDICATE §уи</div>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#community">Community</a></li>
@@ -197,17 +69,14 @@
   </header>
 
   <section class="hero">
-    <h1>SHADOW SYNDICATE</h1>
-    <p>Call of Duty: Mobile Clan Hub</p>
+    <h1>SHADOW*SYNDICATE</h1>
+    <p>Call of Duty: Mobile Clan Hub • §уи</p>
     <div class="status">Online • Recruiting</div>
-    <div class="quick-links">
-      <a href="#apply">Clan Application</a>
-      <a href="#mod">Mod Application</a>
-      <a href="#mergers">Mergers</a>
-      <a href="#creator">Content Creator</a>
-      <a href="#recruit">Join Us</a>
-      <a href="#community">See the Server</a>
-    </div>
+  </section>
+
+  <section class="action-buttons">
+    <a href="expansion.html"><img src="images/button-expand.jpg" alt="Expand the Syndicate"></a>
+    <a href="discord.html"><img src="images/button-discord.jpg" alt="Join the Discord"></a>
   </section>
 
   <section id="about">
@@ -237,36 +106,36 @@
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-community" alt="Community chat - the family just keeps getting bigger" src="">
+        <img id="img-community" alt="Community chat" src="">
         <div class="gallery-caption">
           <h3>Community Chat</h3>
-          <p>On our server. The family just keeps getting bigger! New members joining the clan every day.</p>
+          <p>On our server. The family just keeps getting bigger!</p>
         </div>
       </div>
       <div class="gallery-item">
         <img id="img-roles" alt="Organized server with clear roles" src="">
         <div class="gallery-caption">
           <h3>Want an Organized Server?</h3>
-          <p>Clear clan membership roles. From Prospect to Official Member. Unity. Loyalty. Strength. Dominance.</p>
+          <p>Clear clan membership roles. From Prospect to Official Member.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-legacy" alt="Building your legacy with ranks and highlights" src="">
+        <img id="img-legacy" alt="Building your legacy" src="">
         <div class="gallery-caption">
           <h3>On Your Way Up the Ranks</h3>
-          <p>Build your legacy. Share your highlights, match results, and climb the ranks with the Syndicate.</p>
+          <p>Build your legacy. Share your highlights and climb the ranks.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-hof" alt="Shadow Syndicate Hall of Fame" src="">
+        <img id="img-hof" alt="Hall of Fame" src="">
         <div class="gallery-caption">
           <h3>Hall of Fame</h3>
-          <p>End up in the Shadow Syndicate Hall of Fame. Not every legend is forgotten. Some become immortal.</p>
+          <p>Not every legend is forgotten. Some become immortal.</p>
         </div>
       </div>
     </div>
     <div style="text-align: center; margin-top: 2rem;">
-      <a class="btn" href="https://discord.gg/shadowsyndicate" target="_blank">Join Here: discord.gg/shadowsyndicate</a>
+      <a class="btn" href="https://discord.gg/shadowsyndicate" target="_blank">Join Discord</a>
     </div>
   </section>
 
@@ -380,7 +249,7 @@
   </section>
 
   <footer>
-    <p>SHADOW SYNDICATE • Call of Duty: Mobile</p>
+    <p>SHADOW*SYNDICATE §уи • Call of Duty: Mobile</p>
     <p style="margin-top:0.4rem;">Clan Hub</p>
   </footer>
 
