@@ -74,8 +74,8 @@
   </section>
 
   <section class="action-buttons">
-    <a href="expansion.html"><img id="expand-btn" alt="Expand the Syndicate"></a>
-    <a href="discord.html"><img id="discord-btn" alt="Want to join an organized & active community - SHADOW*SYNDICATE §уи"></a>
+    <a href="expansion.html"><img id="expand-btn" alt="Expand the Syndicate" loading="lazy"></a>
+    <a href="discord.html"><img id="discord-btn" alt="Want to join an organized & active community - SHADOW*SYNDICATE §уи" loading="lazy"></a>
   </section>
 
   <section id="about">
@@ -98,35 +98,35 @@
     <p style="margin-bottom:1.5rem; color: var(--muted);">See the activity, organization, and progression that makes SHADOW*SYNDICATE stand out. The family just keeps getting bigger.</p>
     <div class="gallery">
       <div class="gallery-item">
-        <img id="img-activity" alt="Shadow Syndicate Discord server activity" src="">
+        <img id="img-activity" alt="Shadow Syndicate Discord server activity" src="" loading="lazy">
         <div class="gallery-caption">
           <h3>Showing Activity</h3>
           <p>Active community with 110+ members. Channels for applications, promotions, announcements, and more.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-community" alt="Community chat" src="">
+        <img id="img-community" alt="Community chat" src="" loading="lazy">
         <div class="gallery-caption">
           <h3>Community Chat</h3>
           <p>On our server. The family just keeps getting bigger!</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-roles" alt="Organized server with clear roles" src="">
+        <img id="img-roles" alt="Organized server with clear roles" src="" loading="lazy">
         <div class="gallery-caption">
           <h3>Want an Organized Server?</h3>
           <p>Clear clan membership roles. From Prospect to Official Member.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-legacy" alt="Building your legacy" src="">
+        <img id="img-legacy" alt="Building your legacy" src="" loading="lazy">
         <div class="gallery-caption">
           <h3>On Your Way Up the Ranks</h3>
           <p>Build your legacy. Share your highlights and climb the ranks.</p>
         </div>
       </div>
       <div class="gallery-item">
-        <img id="img-hof" alt="Hall of Fame" src="">
+        <img id="img-hof" alt="Hall of Fame" src="" loading="lazy">
         <div class="gallery-caption">
           <h3>Hall of Fame</h3>
           <p>Not every legend is forgotten. Some become immortal.</p>
@@ -192,7 +192,7 @@
 
   <section id="mergers">
     <h2>Mergers</h2>
-    <img id="mergers-header" class="section-header" alt="Mergers - SHADOW*SYNDICATE">
+    <img id="mergers-header" class="section-header" alt="Mergers - SHADOW*SYNDICATE" loading="lazy">
     <div class="card">
       <p>Interested in merging your clan or group with SHADOW*SYNDICATE? We consider serious, active groups that share our competitive goals.</p>
       <ul>
@@ -207,7 +207,7 @@
 
   <section id="creator">
     <h2>Content Creator</h2>
-    <img id="creator-header" class="section-header" alt="We're Recruiting Content Creators - SHADOW*SYNDICATE">
+    <img id="creator-header" class="section-header" alt="We're Recruiting Content Creators - SHADOW*SYNDICATE" loading="lazy">
     <div class="card">
       <p>Create content for SHADOW*SYNDICATE — highlights, montages, stream recaps, TikToks, YouTube, etc. We support creators who rep the clan.</p>
       <ul>
@@ -257,25 +257,53 @@
   </footer>
 
   <script>
+    const imageMap = {
+      'img-activity': 'images/activity.b64',
+      'img-community': 'images/community.b64',
+      'img-roles': 'images/roles.b64',
+      'img-legacy': 'images/legacy.b64',
+      'img-hof': 'images/hof.b64',
+      'discord-btn': 'images/discord-button.b64',
+      'creator-header': 'images/content-creator-header.b64',
+      'mergers-header': 'images/mergers-header.b64'
+    };
+
     async function loadImage(id, path) {
       try {
         const res = await fetch(path);
         if (!res.ok) throw new Error('Network response was not ok');
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
-        document.getElementById(id).src = url;
+        const img = document.getElementById(id);
+        if (img) img.src = url;
       } catch (e) {
         console.error('Failed to load', path, e);
       }
     }
-    loadImage('img-activity', 'images/activity.b64');
-    loadImage('img-community', 'images/community.b64');
-    loadImage('img-roles', 'images/roles.b64');
-    loadImage('img-legacy', 'images/legacy.b64');
-    loadImage('img-hof', 'images/hof.b64');
-    loadImage('discord-btn', 'images/discord-button.b64');
-    loadImage('creator-header', 'images/content-creator-header.b64');
-    loadImage('mergers-header', 'images/mergers-header.b64');
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            const id = img.id;
+            const path = imageMap[id];
+            if (path) {
+              loadImage(id, path);
+              obs.unobserve(img);
+            }
+          }
+        });
+      }, { rootMargin: '200px' });
+
+      Object.keys(imageMap).forEach(id => {
+        const img = document.getElementById(id);
+        if (img) observer.observe(img);
+      });
+    } else {
+      // Fallback for older browsers
+      Object.entries(imageMap).forEach(([id, path]) => loadImage(id, path));
+    }
   </script>
 </body>
 </html>
