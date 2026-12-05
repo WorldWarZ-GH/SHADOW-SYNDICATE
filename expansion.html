@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expand the Syndicate | Games | SHADOW*SYNDICATE §уи</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0a0a0a; --card:#1a0a2a; --text:#e8e8e8; --muted:#b0a0c0; --accent:#a855f7; --accent-dark:#6b21a8; --neon-blue:#22d3ee; }
+    body { font-family:Inter,sans-serif; background:var(--bg); color:var(--text); margin:0; }
+    header { background:rgba(10,10,10,0.95); border-bottom:1px solid #222; padding:1rem; }
+    .logo { font-family:Orbitron; letter-spacing:0.15em; }
+    .hero { text-align:center; padding:3rem 1rem; }
+    h1 { font-family:Orbitron; }
+    .search { max-width:600px; margin:1rem auto; }
+    #search { width:100%; padding:0.8rem; background:#1a1a1a; border:1px solid #333; color:var(--text); border-radius:8px; }
+    .games { max-width:1100px; margin:0 auto; padding:1rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem; }
+    .game-card { background:var(--card); border:1px solid #222; border-radius:12px; cursor:pointer; }
+    .game-card:hover { border-color:var(--neon-blue); }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; }
+    .modal.open { display:flex; }
+    .modal-content { background:#111; padding:1.5rem; border-radius:12px; max-width:500px; width:90%; }
+    textarea, input { width:100%; padding:0.6rem; background:#1a1a1a; border:1px solid #333; color:var(--text); margin:0.5rem 0; }
+    .btn { background:var(--accent-dark); color:var(--accent); border:none; padding:0.8rem; width:100%; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <header><a href="/" class="logo" style="color:var(--text);text-decoration:none;">SHADOW*SYNDICATE §уи</a></header>
+  <section class="hero">
+    <h1>EXPAND THE SYNDICATE</h1>
+    <p>Search RPG, FPS, and fantasy/magic games. Click to share your vision.</p>
+    <div class="search"><input id="search" placeholder="Search games..."></div>
+  </section>
+  <div class="games" id="games"></div>
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <form onsubmit="sendEmail(event)">
+        <input type="hidden" id="game-name">
+        <input id="sender-name" placeholder="Your name / Discord" required>
+        <textarea id="vision" placeholder="Your vision for this game" required></textarea>
+        <button class="btn">Email Leadership</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const games = [
+      {name:'Grand Theft Auto VI', genre:'Open World', desc:'Massive upcoming open-world with huge community potential.'},
+      {name:'Call of Duty: Black Ops 7', genre:'FPS', desc:'Competitive FPS for Clan Wars and streamers.'},
+      {name:'Call of Duty: Modern Warfare 3', genre:'FPS', desc:'Active multiplayer and Warzone scene.'},
+      {name:'The Last of Us Part II', genre:'Action', desc:'Story-driven content creation opportunities.'},
+      {name:'Diablo IV', genre:'ARPG Fantasy', desc:'Seasons, endgame, strong community.'},
+      {name:'Destiny 2', genre:'FPS Looter', desc:'Raids and seasonal content.'},
+      {name:'World of Warcraft', genre:'MMORPG', desc:'Classic fantasy MMO with guilds.'},
+      {name:'Apex Legends', genre:'FPS BR', desc:'Fast-paced battle royale.'},
+      {name:'Valorant', genre:'Tactical FPS', desc:'Competitive esports scene.'},
+      {name:'Path of Exile 2', genre:'ARPG', desc:'Deep build crafting.'},
+      {name:'Baldur\'s Gate 3', genre:'RPG', desc:'Co-op RPG with massive community.'},
+      {name:'Elden Ring', genre:'Action RPG', desc:'Open-world souls-like.'},
+      {name:'Final Fantasy XIV', genre:'MMORPG', desc:'Story-rich MMO.'},
+      {name:'Warframe', genre:'FPS', desc:'Free-to-play co-op shooter.'}
+    ];
+    function render(q='') {
+      document.getElementById('games').innerHTML = games.filter(g => g.name.toLowerCase().includes(q.toLowerCase()) || g.genre.toLowerCase().includes(q.toLowerCase())).map(g => `<div class="game-card" onclick="openModal('${g.name}')"><div style="padding:1rem"><h3>${g.name}</h3><div style="color:var(--accent)">${g.genre}</div><p>${g.desc}</p></div></div>`).join('');
+    }
+    function openModal(name) {
+      const g = games.find(x => x.name === name);
+      document.getElementById('modal-title').textContent = g.name;
+      document.getElementById('modal-desc').textContent = g.desc;
+      document.getElementById('game-name').value = g.name;
+      document.getElementById('modal').classList.add('open');
+    }
+    function sendEmail(e) {
+      e.preventDefault();
+      const game = document.getElementById('game-name').value;
+      const name = document.getElementById('sender-name').value;
+      const vision = document.getElementById('vision').value;
+      const subject = encodeURIComponent('SHADOW*SYNDICATE Vision: ' + game);
+      const body = encodeURIComponent('Game: ' + game + '\nFrom: ' + name + '\n\nVision:\n' + vision);
+      window.location.href = 'mailto:synworldwarz@gmail.com?subject=' + subject + '&body=' + body;
+    }
+    document.getElementById('search').oninput = e => render(e.target.value);
+    render();
+    document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open'); };
+  </script>
+</body>
+</html>
