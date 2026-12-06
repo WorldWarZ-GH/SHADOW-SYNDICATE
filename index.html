@@ -4,188 +4,263 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shadow Syndicate | CODM Clan Hub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0a0a0a;
-      --card: #1a0a2a;
-      --text: #e8e8e8;
-      --muted: #b0a0c0;
+      --bg: #07070f;
+      --card: #0f1020;
+      --border: #1e2040;
+      --text: #e8e8f0;
+      --muted: #9a9ab8;
+      --gold: #f5d76e;
+      --gold-dark: #c9a227;
       --accent: #a855f7;
       --accent-dark: #6b21a8;
-      --neon-blue: #22d3ee;
+      --neon: #22d3ee;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { position: sticky; top: 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #222; z-index: 100; }
-    nav { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-    .logo { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 0.15em; font-size: 1.1rem; }
-    .nav-links { display: flex; gap: 1.1rem; list-style: none; flex-wrap: wrap; }
-    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.88rem; }
-    .nav-links a:hover { color: var(--accent); }
-    .hero { text-align: center; padding: 5rem 1.5rem 3rem; background: radial-gradient(circle at center, #1a0a2a 0%, #0a0a0a 70%); }
-    .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2.2rem, 7vw, 4.5rem); letter-spacing: 0.18em; margin-bottom: 0.75rem; }
-    .hero p { font-size: 1.15rem; color: var(--muted); margin-bottom: 1.25rem; }
-    .status { background: var(--accent-dark); color: var(--accent); padding: 0.5rem 1.25rem; border-radius: 999px; font-weight: 600; display: inline-block; }
-    .action-buttons { text-align: center; padding: 2rem 1rem; }
-    .action-buttons a { display: inline-block; max-width: 640px; margin: 1rem; text-decoration: none; }
-    .action-buttons img { width: 100%; border-radius: 16px; border: 1px solid #333; }
-    section { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
-    h2 { font-family: 'Orbitron', sans-serif; font-size: 1.75rem; margin-bottom: 1.25rem; }
-    h3 { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; margin-bottom: 0.6rem; }
-    .card { background: var(--card); border: 1px solid #222; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    a.btn { display: inline-block; background: var(--accent); color: #0a0a0a; padding: 0.7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 0.75rem; }
-    ul, ol { margin-top: 0.75rem; padding-left: 1.25rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); border-top: 1px solid #222; font-size: 0.9rem; }
-    .social-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
-    .social-links a { color: var(--accent); text-decoration: none; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .gallery-item { background: var(--card); border: 1px solid #222; border-radius: 12px; overflow: hidden; }
-    .gallery-item img { width: 100%; height: auto; display: block; max-height: 500px; object-fit: contain; background: #000; }
-    .gallery-caption { padding: 1rem 1.25rem; }
-    .gallery-caption h3 { margin-bottom: 0.4rem; font-size: 1.05rem; }
-    .gallery-caption p { color: var(--muted); font-size: 0.95rem; }
-    .section-header { width: 100%; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #333; display: block; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header { position: sticky; top: 0; background: rgba(7,7,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; }
+    nav { max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 0.12em; font-size: 1.05rem; color: var(--gold); }
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--gold); color: #111; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.08); }
+    .hero { padding: 4.5rem 1.25rem 3rem; text-align: center; background: radial-gradient(circle at 50% 0%, #1a0a2a 0%, var(--bg) 60%); }
+    .hero-label { font-size: 0.75rem; letter-spacing: 0.18em; color: var(--neon); text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 900; letter-spacing: 0.04em; line-height: 0.95; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { max-width: 640px; margin: 0 auto 1.75rem; color: var(--muted); font-size: 1.05rem; }
+    .hero-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    section { max-width: 1100px; margin: 0 auto; padding: 3rem 1.25rem; }
+    h2 { font-family: 'Orbitron', sans-serif; font-size: 1.65rem; margin-bottom: 1.25rem; }
+    h3 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .lead-card { display: flex; gap: 1rem; align-items: flex-start; }
+    .lead-icon { width: 42px; height: 42px; border-radius: 10px; background: #16182e; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .desk-card { border-left: 3px solid var(--gold); }
+    .desk-card.casual { border-left-color: var(--neon); }
+    .desk-card.creators { border-left-color: var(--accent); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--border); background: #000; }
+    .form-group { margin-bottom: 0.9rem; }
+    label { display: block; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; background: #0c0d1a; border: 1px solid var(--border); color: var(--text); padding: 0.7rem 0.85rem; border-radius: 8px; font-family: inherit; }
+    textarea { min-height: 90px; resize: vertical; }
+    .pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .pill { padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 0.85rem; }
+    .pill.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .brief { font-family: ui-monospace, monospace; font-size: 0.85rem; background: #0c0d1a; padding: 1rem; border-radius: 10px; border: 1px solid var(--border); white-space: pre-wrap; margin-top: 1rem; }
+    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.88rem; }
+    .social a { color: var(--gold); margin: 0 0.4rem; text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
     <nav>
-      <div class="logo">SHADOW*SYNDICATE §уи</div>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#community">Community</a></li>
-        <li><a href="#recruit">Recruit</a></li>
-        <li><a href="#apply">Clan Apply</a></li>
-        <li><a href="#mod">Moderation</a></li>
-        <li><a href="#mergers">Mergers</a></li>
-        <li><a href="#creator">Content</a></li>
-        <li><a href="#rules">Rules</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <div class="logo">SHADOW*SYNDICATE</div>
+      <div class="nav-actions">
+        <a class="btn" href="#apply">APPLY</a>
+      </div>
     </nav>
   </header>
 
   <section class="hero">
-    <h1>SHADOW*SYNDICATE</h1>
-    <p>Call of Duty: Mobile Clan Hub • §уи</p>
-    <div class="status">Online • Recruiting</div>
+    <div class="hero-label">EST. '25 · LEADERBOARD RANKED</div>
+    <h1>SHADOW<br><span>*</span><br>SYNDICATE</h1>
+    <p>Established '25. Legendary every season. Clan Wars come first, ten thousand points to rank, casual nights stay open, and creators have a desk. Clans that want one roof can talk.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#apply">⚔ FILE FOR WARS</a>
+      <a class="btn btn-outline" href="#mergers">🔗 PROPOSE A MERGE</a>
+    </div>
   </section>
 
-  <section class="action-buttons">
-    <a href="expansion.html"><img src="images/button-expand.jpg" alt="Expand the Syndicate" loading="lazy"></a>
-    <a href="discord.html"><img src="images/discord-sneakpeek.jpg" alt="Want to join an organized & active community - SHADOW*SYNDICATE §уи" loading="lazy"></a>
+  <section>
+    <div class="card" style="max-width: 720px; margin: 0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div>
+          <div style="font-size:0.75rem; letter-spacing:0.1em; color:var(--accent);">FILE 00 – OPEN</div>
+          <div style="font-family:Orbitron; color:var(--gold); font-size:1.2rem;">OPERATING ORDER</div>
+        </div>
+        <div style="width:42px; height:42px; border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center;">◇</div>
+      </div>
+      <div style="display:grid; gap:0.45rem; font-size:0.92rem;">
+        <div style="display:flex; justify-content:space-between;"><span>CLAN MASTER</span><span>World War Z</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>1ST VICE</span><span>Wanna Wenie</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>2ND VICE</span><span>City Boy JJ</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>ACTING VICE</span><span>Sin · semi-retired</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>ESTABLISHED</span><span>'25</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>RECORD</span><span>Legendary every season</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>STANDING</span><span>Leaderboard ranked</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>PRIORITY</span><span>Clan Wars</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>RANK GATE</span><span>10,000 points</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>ALSO OPEN</span><span>Casual · Creators · Merges</span></div>
+      </div>
+    </div>
   </section>
 
-  <section id="about">
-    <h2>About the Clan</h2>
-    <div class="card">
-      <p>👑 <strong>WELCOME TO SHADOW*SYNDICATE (§уи)</strong> 👑</p>
-      <p style="margin-top:1rem;">Not just a clan. We're a competitive force!</p>
-      <ul style="margin-top:1rem;">
-        <li>🏆 5th Season Strong</li>
-        <li>🌍 Global Top 250</li>
-        <li>👑 Legendary Every Season</li>
-        <li>⚔️ CLAN WARS ONLY</li>
-      </ul>
-      <p style="margin-top:1rem;"><em>PROVE YOUR WORTH. JOIN THE SYNDICATE.</em> 🩸</p>
+  <section id="command">
+    <div style="font-size:0.75rem; letter-spacing:0.12em; color:var(--neon); margin-bottom:0.4rem;">COMMAND</div>
+    <h2>Clan Master. Vices seated. One banner.</h2>
+    <div class="grid">
+      <div class="card lead-card">
+        <div class="lead-icon">👑</div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--muted);">CLAN MASTER</div>
+          <h3 style="color:var(--gold);">World War Z</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">The chair. Wars, the standard, and the name sit here.</p>
+        </div>
+      </div>
+      <div class="card lead-card">
+        <div class="lead-icon">🛡️</div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--muted);">1ST VICE MASTER</div>
+          <h3 style="color:var(--gold);">Wanna Wenie</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">First vice. Holds the sheet with the master.</p>
+        </div>
+      </div>
+      <div class="card lead-card">
+        <div class="lead-icon">🛡️</div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--muted);">2ND VICE MASTER</div>
+          <h3 style="color:var(--gold);">City Boy JJ</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Second vice. Same standard, second signature.</p>
+        </div>
+      </div>
+      <div class="card lead-card">
+        <div class="lead-icon">🛡️</div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--muted);">ACTING VICE</div>
+          <h3 style="color:var(--gold);">Sin</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Semi-retired. Still holds the line when needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="desks">
+    <div style="font-size:0.75rem; letter-spacing:0.12em; color:var(--neon); margin-bottom:0.4rem;">THREE DESKS, ONE NAME</div>
+    <h2>Pick the seat that matches how you actually play.</h2>
+    <div class="grid">
+      <div class="card desk-card">
+        <div style="font-size:1.4rem; margin-bottom:0.4rem;">⚔</div>
+        <div style="font-size:0.75rem; color:var(--muted);">PRIORITY</div>
+        <h3 style="color:var(--gold);">Clan Wars</h3>
+        <p><strong>Wars sit first on the sheet.</strong></p>
+        <p style="color:var(--muted); margin-top:0.5rem;">Leaderboard ranked only. Clear 10,000 points and show up when the war is called. No tourists in the lineup.</p>
+      </div>
+      <div class="card desk-card casual">
+        <div style="font-size:1.4rem; margin-bottom:0.4rem;">👥</div>
+        <div style="font-size:0.75rem; color:var(--muted);">OPEN SEAT</div>
+        <h3 style="color:var(--gold);">Casual</h3>
+        <p><strong>Play without the tax.</strong></p>
+        <p style="color:var(--muted); margin-top:0.5rem;">Same banner, no gate. Night queues and people who want the name without a war obligation. Cross 10k and the wars sheet opens.</p>
+      </div>
+      <div class="card desk-card creators">
+        <div style="font-size:1.4rem; margin-bottom:0.4rem;">🎬</div>
+        <div style="font-size:0.75rem; color:var(--muted);">THE DESK</div>
+        <h3 style="color:var(--gold);">Creators</h3>
+        <p><strong>Make the game look expensive.</strong></p>
+        <p style="color:var(--muted); margin-top:0.5rem;">Streamers, editors, clippers. Points are noted. They do not lock the door.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="creators">
+    <div style="font-size:0.75rem; letter-spacing:0.12em; color:var(--accent); margin-bottom:0.4rem;">CONTENT CREATORS</div>
+    <h2>The feed is part of the clan.</h2>
+    <p style="color:var(--muted); margin-bottom:1.25rem; max-width:640px;">Wars win the week. Creators make the name travel. If you stream, edit, or cut clips, you are not an afterthought bolted onto a roster.</p>
+    <a class="btn" href="#apply" style="margin-bottom:1.5rem;">🎬 TAKE A CREATOR SEAT</a>
+    <div class="grid">
+      <div class="card"><strong>Featured slot</strong><p style="color:var(--muted); margin-top:0.4rem;">Work from the desk gets a place on the syndicate feed, not a buried reply.</p></div>
+      <div class="card"><strong>Collab windows</strong><p style="color:var(--muted); margin-top:0.4rem;">Sessions with the wars roster that are planned, not stolen mid-call.</p></div>
+      <div class="card"><strong>Clip-safe</strong><p style="color:var(--muted); margin-top:0.4rem;">We do not burn your content for a clan meme and vanish.</p></div>
+      <div class="card"><strong>Merge audience</strong><p style="color:var(--muted); margin-top:0.4rem;">If a clan folds in, their creators come with the banner.</p></div>
     </div>
   </section>
 
   <section id="community">
     <h2>Our Discord Community</h2>
-    <p style="margin-bottom:1.5rem; color: var(--muted);">See the activity, organization, and progression that makes SHADOW*SYNDICATE stand out. The family just keeps getting bigger.</p>
-    <div style="text-align: center; margin-top: 2rem;">
+    <p style="color:var(--muted); margin-bottom:1rem;">Active community with 110+ members. Channels for applications, promotions, announcements, and more.</p>
+    <div class="gallery">
+      <img src="images/discord-sneakpeek.jpg" alt="Discord sneak peek">
+      <img src="images/button-expand.jpg" alt="Expand the Syndicate">
+    </div>
+    <div style="text-align:center; margin-top:1.5rem;">
       <a class="btn" href="https://discord.gg/shadowsyndicate" target="_blank">Join Discord Community</a>
     </div>
   </section>
 
-  <section id="recruit">
-    <h2>Recruitment</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Who We’re Looking For</h3>
-        <p>💀 <strong>REQUIREMENTS:</strong> 20K MINIMUM Clan War Points (Members hitting 100K+)</p>
-        <p style="margin-top:0.75rem;">🔥 Active MP Slayers & Skilled BR Warriors. No carry, no excuses!</p>
-        <ul>
-          <li>Active daily / consistent Clan Wars</li>
-          <li>Good teamwork & communication</li>
-          <li>Serious about competing</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>How to Join</h3>
-        <p>Apply in-game or via Discord tryouts.</p>
-        <p style="margin-top:0.75rem;">In-game: <strong>WorldWarZ_TT</strong></p>
-        <p style="margin-top:0.75rem;"><strong>Contact me on Discord:</strong> world_war_z.codm</p>
-        <a class="btn" href="mailto:synworldwarz@gmail.com?subject=SHADOW*SYNDICATE%20Recruitment">Email to Apply</a>
-      </div>
-    </div>
-  </section>
-
   <section id="apply">
-    <h2>Clan Application</h2>
-    <div class="card">
-      <p>Ready to join SHADOW*SYNDICATE? We review applications for activity, teamwork, and competitive mindset.</p>
-      <ul>
-        <li>Must be active in Clan Wars</li>
-        <li>Good communication (mic preferred)</li>
-        <li>No toxicity or cheating history</li>
-      </ul>
-      <p style="margin-top:1rem;"><strong>How to apply:</strong> Email <strong>synworldwarz@gmail.com</strong> or contact on Discord.</p>
-      <a class="btn" href="mailto:synworldwarz@gmail.com?subject=SHADOW*SYNDICATE%20Clan%20Application">Apply via Email</a>
-    </div>
-  </section>
+    <h2>File your brief</h2>
+    <p style="color:var(--muted); margin-bottom:1.25rem;">Nothing leaves this browser. The brief saves on your device so you can tighten it, then copy a clean block.</p>
+    <div class="card" style="max-width:560px;">
+      <div class="form-group">
+        <label>DESK</label>
+        <div class="pills" id="desk-pills">
+          <button type="button" class="pill active" data-desk="CLAN WARS">CLAN WARS</button>
+          <button type="button" class="pill" data-desk="CASUAL">CASUAL</button>
+          <button type="button" class="pill" data-desk="CREATORS">CREATORS</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>TAG</label>
+        <input id="tag" placeholder="Your tag">
+      </div>
+      <div class="form-group">
+        <label>POINTS</label>
+        <input id="points" type="number" value="10000">
+      </div>
+      <div class="form-group">
+        <label>PLATFORM</label>
+        <div class="pills" id="plat-pills">
+          <button type="button" class="pill active" data-plat="MOBILE">MOBILE</button>
+          <button type="button" class="pill" data-plat="PC">PC</button>
+          <button type="button" class="pill" data-plat="CONSOLE">CONSOLE</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>NOTE</label>
+        <textarea id="note" placeholder="Availability, role, what you make."></textarea>
+      </div>
+      <button class="btn" id="copy-btn" style="width:100%;">📋 COPY BRIEF</button>
+      <div id="gate-msg" style="margin-top:0.75rem; color:var(--gold); font-size:0.9rem;"></div>
+      <div class="brief" id="brief">SHADOW*SYNDICATE // APPLICATION
+================================
+TAG          –
+DESK         CLAN WARS
+POINTS       10000
+PLATFORM     MOBILE
+EST          '25
+RECORD       LEGENDARY EVERY SEASON
+STANDING     LEADERBOARD RANKED
+GATE         CREATOR DESK · OPEN
+STANDARD     10,000 TO RANK · WARS FIRST
 
-  <section id="mod">
-    <h2>Moderation Application</h2>
-    <div class="card">
-      <p>Help keep the Syndicate running clean. Looking for reliable members who can moderate chat, enforce rules, and support the community.</p>
-      <ul>
-        <li>Proven activity and positive attitude</li>
-        <li>Ability to stay calm and fair</li>
-        <li>Familiar with Discord tools</li>
-      </ul>
-      <p style="margin-top:1rem;">Applications reviewed by leadership. Email your application to <strong><a href="mailto:synworldwarz@gmail.com" style="color:var(--accent);">synworldwarz@gmail.com</a></strong>.</p>
-      <a class="btn" href="mailto:synworldwarz@gmail.com?subject=Shadow%20Syndicate%20Mod%20Application">Apply for Mod via Email</a>
+No note yet.</div>
     </div>
   </section>
 
   <section id="mergers">
     <h2>Mergers</h2>
-    <img src="images/mergers-header.jpg" class="section-header" alt="Mergers - SHADOW*SYNDICATE" loading="lazy">
     <div class="card">
       <p>Interested in merging your clan or group with SHADOW*SYNDICATE? We consider serious, active groups that share our competitive goals.</p>
-      <ul>
+      <ul style="margin:0.75rem 0 0 1.1rem;">
         <li>Active roster with consistent Clan Wars participation</li>
         <li>Leadership willing to integrate under Syndicate structure</li>
         <li>No history of toxicity or rule-breaking</li>
       </ul>
       <p style="margin-top:1rem;">Contact leadership directly via email or Discord to discuss terms.</p>
-      <a class="btn" href="mailto:synworldwarz@gmail.com?subject=SHADOW*SYNDICATE%20Merger%20Inquiry">Discuss Merger via Email</a>
-    </div>
-  </section>
-
-  <section id="creator">
-    <h2>Content Creator</h2>
-    <img src="images/content-creator-header.jpg" class="section-header" alt="We're Recruiting Content Creators - SHADOW*SYNDICATE" loading="lazy">
-    <div class="card">
-      <p>Create content for SHADOW*SYNDICATE — highlights, montages, stream recaps, TikToks, YouTube, etc. We support creators who rep the clan.</p>
-      <ul>
-        <li>Active player or supporter of the clan</li>
-        <li>Consistent posting of quality content</li>
-        <li>Willingness to tag / credit the clan</li>
-      </ul>
-      <p style="margin-top:1rem;">Show us your work. Contact: <strong>synworldwarz@gmail.com</strong></p>
-      <a class="btn" href="mailto:synworldwarz@gmail.com?subject=SHADOW*SYNDICATE%20Content%20Creator%20Application">Apply as Creator via Email</a>
+      <a class="btn" href="mailto:synworldwarz@gmail.com?subject=SHADOW*SYNDICATE%20Merger%20Inquiry" style="margin-top:0.75rem;">Discuss Merger via Email</a>
     </div>
   </section>
 
   <section id="rules">
     <h2>Clan Rules</h2>
     <div class="card">
-      <ol>
+      <ol style="padding-left:1.2rem;">
         <li>Respect teammates — no toxicity.</li>
         <li>Show up for Clan Wars.</li>
         <li>No cheating or boosting.</li>
@@ -198,25 +273,73 @@
   <section id="contact">
     <h2>Contact & Links</h2>
     <div class="card">
-      <p><strong>Email:</strong> <a href="mailto:synworldwarz@gmail.com" style="color:var(--accent);">synworldwarz@gmail.com</a></p>
-      <p><strong>Discord:</strong> <a href="https://discord.gg/shadowsyndicate" target="_blank" style="color:var(--accent);">discord.gg/shadowsyndicate</a></p>
+      <p><strong>Email:</strong> <a href="mailto:synworldwarz@gmail.com" style="color:var(--gold);">synworldwarz@gmail.com</a></p>
+      <p><strong>Discord:</strong> <a href="https://discord.gg/shadowsyndicate" target="_blank" style="color:var(--gold);">discord.gg/shadowsyndicate</a></p>
       <p><strong>In-game:</strong> WorldWarZ_TT</p>
       <p><strong>Contact me on Discord:</strong> world_war_z.codm</p>
-      <p style="margin-top:1rem;">Site: <a href="https://shadowsyndicate.net" style="color:var(--accent);">shadowsyndicate.net</a></p>
-      <div class="social-links">
-        <a href="https://discord.gg/shadowsyndicate" target="_blank">🌐 Official Clan Hub & Tryout Application</a>
-        <a href="https://www.tiktok.com/@worldwarz_tt" target="_blank">📱 TikTok</a>
-        <a href="https://youtube.com/@WorldWarZ-YT" target="_blank">📺 YouTube</a>
-        <a href="https://twitter.com/WorldWarZonX" target="_blank">🐦 X</a>
+      <div class="social" style="margin-top:1rem;">
+        <a href="https://discord.gg/shadowsyndicate" target="_blank">Discord</a> ·
+        <a href="https://www.tiktok.com/@worldwarz_tt" target="_blank">TikTok</a> ·
+        <a href="https://youtube.com/@WorldWarZ-YT" target="_blank">YouTube</a> ·
+        <a href="https://twitter.com/WorldWarZonX" target="_blank">X</a>
       </div>
-      <a class="btn" href="mailto:synworldwarz@gmail.com">Email Me</a>
-      <a class="btn" href="https://discord.gg/shadowsyndicate" target="_blank" style="margin-left:0.5rem;">Join Discord</a>
     </div>
   </section>
 
   <footer>
-    <p>SHADOW*SYNDICATE §уи • Call of Duty: Mobile</p>
-    <p style="margin-top:0.4rem;">Clan Hub</p>
+    <p>SHADOW*SYNDICATE • Wars first. Established '25. Legendary every season.</p>
+    <p style="margin-top:0.3rem;">Leaderboard ranked. 10,000 to sit wars.</p>
   </footer>
+
+  <script>
+    let desk = 'CLAN WARS';
+    let plat = 'MOBILE';
+
+    function setPill(group, value) {
+      document.querySelectorAll(`#${group} .pill`).forEach(p => p.classList.toggle('active', p.dataset[group === 'desk-pills' ? 'desk' : 'plat'] === value));
+    }
+
+    document.getElementById('desk-pills').addEventListener('click', e => {
+      if (e.target.dataset.desk) { desk = e.target.dataset.desk; setPill('desk-pills', desk); updateBrief(); }
+    });
+    document.getElementById('plat-pills').addEventListener('click', e => {
+      if (e.target.dataset.plat) { plat = e.target.dataset.plat; setPill('plat-pills', plat); updateBrief(); }
+    });
+    ['tag','points','note'].forEach(id => document.getElementById(id).addEventListener('input', updateBrief));
+
+    function updateBrief() {
+      const tag = document.getElementById('tag').value || '–';
+      const points = document.getElementById('points').value || '0';
+      const note = document.getElementById('note').value || 'No note yet.';
+      const pts = parseInt(points) || 0;
+      const gate = pts >= 10000 ? '10,000 clears the gate. You can sit Clan Wars.' : 'Under 10,000 — Casual desk is open.';
+      document.getElementById('gate-msg').textContent = '✓ ' + gate;
+      document.getElementById('brief').textContent =
+`SHADOW*SYNDICATE // APPLICATION
+================================
+TAG          ${tag}
+DESK         ${desk}
+POINTS       ${points}
+PLATFORM     ${plat}
+EST          '25
+RECORD       LEGENDARY EVERY SEASON
+STANDING     LEADERBOARD RANKED
+GATE         ${desk === 'CREATORS' ? 'CREATOR DESK · OPEN' : desk}
+STANDARD     10,000 TO RANK · WARS FIRST
+
+${note}`;
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('brief').textContent).then(() => {
+        const btn = document.getElementById('copy-btn');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    });
+
+    updateBrief();
+  </script>
 </body>
 </html>
