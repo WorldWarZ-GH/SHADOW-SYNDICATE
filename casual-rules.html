@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casual Clan Rules &amp; Requirements | SHADOW*SYNDICATE</title>
+  <meta name="description" content="SHADOW*SYNDICATE Casual Clan rules and requirements.">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070f;
+      --card: #0f1020;
+      --border: #1e2040;
+      --text: #e8e8f0;
+      --muted: #9a9ab8;
+      --gold: #f5d76e;
+      --gold-dark: #c9a227;
+      --accent: #a855f7;
+      --accent-dark: #6b21a8;
+      --neon: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header { position: sticky; top: 0; background: rgba(7,7,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; }
+    nav { max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .logo { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 0.12em; font-size: 1.05rem; color: var(--gold); text-decoration: none; }
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--gold); color: #111; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.08); }
+    .hero { padding: 4rem 1.25rem 2.5rem; text-align: center; background: radial-gradient(circle at 50% 0%, #1a0a2a 0%, var(--bg) 60%); }
+    .hero-label { font-size: 0.75rem; letter-spacing: 0.18em; color: var(--neon); text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 5.5vw, 3.4rem); font-weight: 900; letter-spacing: 0.04em; line-height: 1.1; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--gold); }
+    .hero .subtitle { font-family: 'Orbitron', sans-serif; color: var(--accent); font-size: clamp(0.95rem, 2.4vw, 1.2rem); letter-spacing: 0.06em; margin-bottom: 1.25rem; }
+    .cross-links { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .cross-links a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .cross-links a:hover { text-decoration: underline; }
+    .cross-links .sep { color: var(--muted); }
+    main { max-width: 900px; margin: 0 auto; padding: 1rem 1.25rem 3rem; display: grid; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    .rule-card { border-left: 3px solid var(--neon); }
+    h2 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--gold); }
+    .card p { color: var(--muted); }
+    .card ul { list-style: none; display: grid; gap: 0.55rem; }
+    .card li { position: relative; padding-left: 1.3rem; color: var(--muted); }
+    .card li::before { content: "▸"; position: absolute; left: 0; color: var(--neon); }
+    .card li strong { color: var(--text); }
+    .sub-list { margin-top: 0.55rem; display: grid; gap: 0.4rem; }
+    .sub-list li::before { content: "•"; color: var(--accent); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0.5rem 0; }
+    .standard { text-align: center; border: 1px solid var(--accent-dark); background: linear-gradient(180deg, #160b28 0%, var(--card) 100%); }
+    .standard h2 { color: var(--accent); font-size: 1.35rem; }
+    .standard .motto { font-family: 'Orbitron', sans-serif; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .standard p { margin-bottom: 0.75rem; }
+    .standard .closer { font-family: 'Orbitron', sans-serif; color: var(--text); font-weight: 700; margin-top: 1rem; }
+    .standard .signoff { font-family: 'Orbitron', sans-serif; color: var(--gold); letter-spacing: 0.1em; margin-top: 0.75rem; }
+    .bottom-nav { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; padding-top: 0.5rem; }
+    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.88rem; }
+    @media (max-width: 520px) { .card { padding: 1.1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">SHADOW*SYNDICATE</a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="rules.html">⚔️ COMPETITIVE RULES</a>
+        <a class="btn" href="/">← BACK TO HUB</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label">💜⚡ SHADOW*SYNDICATE ⚡💜</div>
+    <h1><span>Casual</span></h1>
+    <div class="subtitle">🎮 CASUAL CLAN RULES &amp; REQUIREMENTS 🎮</div>
+    <div class="cross-links">
+      <a href="/">← Back to Home</a>
+      <span class="sep">·</span>
+      <a href="rules.html">Looking for Competitive Team Rules? →</a>
+    </div>
+  </section>
+
+  <main>
+    <div class="card rule-card">
+      <p>The Casual Clan is a place to enjoy the game, have fun, connect with fellow members, and take a breather from the competitive grind. Whether you're here for a more relaxed gaming experience or taking some time off from the main competitive clan, you're still part of the SHADOW*SYNDICATE family.</p>
+    </div>
+
+    <div class="card rule-card">
+      <h2>📌 REQUIREMENTS &amp; EXPECTATIONS</h2>
+      <ul>
+        <li><strong>5,000 Clan Points Minimum:</strong> Earn at least 5K clan points weekly.</li>
+        <li><strong>Enjoy the Game:</strong> Have fun, play with friends, and enjoy CODM without the pressure of competitive expectations.</li>
+        <li><strong>Take a Break:</strong> Competitive members can use the Casual Clan to step away from the main clan, recharge, and enjoy the game at their own pace.</li>
+        <li><strong>Stay Active:</strong> Log in regularly and avoid extended periods of unexplained inactivity.</li>
+        <li><strong>Participate:</strong> Contribute to Clan Wars and other clan activities when available.</li>
+        <li><strong>Stay Connected:</strong> Keep up with important clan announcements and updates.</li>
+        <li><strong>Show Respect:</strong> Treat all members with respect and maintain a positive team environment.</li>
+        <li><strong>Communicate:</strong> Notify leadership if real-life commitments prevent you from meeting requirements.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>⚠️ FAILURE TO MEET EXPECTATIONS</h2>
+      <p>Consistently missing the 5K minimum, extended unexplained inactivity, or repeated failure to participate may result in a warning or removal from the clan.</p>
+    </div>
+
+    <div class="card rule-card">
+      <p><strong style="color:var(--text);">Remember:</strong> Casual doesn't mean inactive, and competitive doesn't mean you always have to grind. This clan is here so members can enjoy the game, take a break when needed, and still be part of the family.</p>
+    </div>
+
+    <div class="card standard">
+      <div class="closer" style="margin-top:0; color:var(--gold);">💜⚡ SHADOW*SYNDICATE — PLAY YOUR WAY. STAY PART OF THE FAMILY. ⚡💜</div>
+    </div>
+
+    <div class="bottom-nav">
+      <a class="btn btn-outline" href="/">← Back to Home</a>
+      <a class="btn" href="rules.html">⚔️ Competitive Team Rules →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>SHADOW*SYNDICATE • Wars first. Established '25. Legendary every season.</p>
+    <p style="margin-top:0.3rem;">Leaderboard ranked. 10,000 to sit wars.</p>
+  </footer>
+</body>
+</html>

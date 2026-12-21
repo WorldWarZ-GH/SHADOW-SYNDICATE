@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitive Clan Rules &amp; Requirements | SHADOW*SYNDICATE</title>
+  <meta name="description" content="Official SHADOW*SYNDICATE competitive clan rules and requirements.">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070f;
+      --card: #0f1020;
+      --border: #1e2040;
+      --text: #e8e8f0;
+      --muted: #9a9ab8;
+      --gold: #f5d76e;
+      --gold-dark: #c9a227;
+      --accent: #a855f7;
+      --accent-dark: #6b21a8;
+      --neon: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header { position: sticky; top: 0; background: rgba(7,7,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; }
+    nav { max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .logo { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 0.12em; font-size: 1.05rem; color: var(--gold); text-decoration: none; }
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--gold); color: #111; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.08); }
+    .hero { padding: 4rem 1.25rem 2.5rem; text-align: center; background: radial-gradient(circle at 50% 0%, #1a0a2a 0%, var(--bg) 60%); }
+    .hero-label { font-size: 0.75rem; letter-spacing: 0.18em; color: var(--neon); text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 5.5vw, 3.4rem); font-weight: 900; letter-spacing: 0.04em; line-height: 1.1; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--gold); }
+    .hero .subtitle { font-family: 'Orbitron', sans-serif; color: var(--accent); font-size: clamp(0.95rem, 2.4vw, 1.2rem); letter-spacing: 0.06em; margin-bottom: 1.25rem; }
+    .cross-links { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .cross-links a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .cross-links a:hover { text-decoration: underline; }
+    .cross-links .sep { color: var(--muted); }
+    main { max-width: 900px; margin: 0 auto; padding: 1rem 1.25rem 3rem; display: grid; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    .rule-card { border-left: 3px solid var(--gold); }
+    h2 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--gold); }
+    .card p { color: var(--muted); }
+    .card ul { list-style: none; display: grid; gap: 0.55rem; }
+    .card li { position: relative; padding-left: 1.3rem; color: var(--muted); }
+    .card li::before { content: "▸"; position: absolute; left: 0; color: var(--neon); }
+    .card li strong { color: var(--text); }
+    .sub-list { margin-top: 0.55rem; display: grid; gap: 0.4rem; }
+    .sub-list li::before { content: "•"; color: var(--accent); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0.5rem 0; }
+    .standard { text-align: center; border: 1px solid var(--accent-dark); background: linear-gradient(180deg, #160b28 0%, var(--card) 100%); }
+    .standard h2 { color: var(--accent); font-size: 1.35rem; }
+    .standard .motto { font-family: 'Orbitron', sans-serif; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .standard p { margin-bottom: 0.75rem; }
+    .standard .closer { font-family: 'Orbitron', sans-serif; color: var(--text); font-weight: 700; margin-top: 1rem; }
+    .standard .signoff { font-family: 'Orbitron', sans-serif; color: var(--gold); letter-spacing: 0.1em; margin-top: 0.75rem; }
+    .bottom-nav { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; padding-top: 0.5rem; }
+    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.88rem; }
+    @media (max-width: 520px) { .card { padding: 1.1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">SHADOW*SYNDICATE</a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="casual-rules.html">🎮 CASUAL RULES</a>
+        <a class="btn" href="/">← BACK TO HUB</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label">💜⚡ SHADOW*SYNDICATE ⚡💜</div>
+    <h1>Rules &amp; Requirements for <span>Competitive Team</span></h1>
+    <div class="subtitle">💜⚡ SHADOW*SYNDICATE — OFFICIAL CLAN RULES &amp; REQUIREMENTS ⚔️</div>
+    <div class="cross-links">
+      <a href="/">← Back to Home</a>
+      <span class="sep">·</span>
+      <a href="casual-rules.html">Looking for Casual Clan Rules? →</a>
+    </div>
+  </section>
+
+  <main>
+    <div class="card rule-card">
+      <h2>WELCOME TO THE SYNDICATE</h2>
+      <p>Being part of SHADOW*SYNDICATE means representing the clan with loyalty, discipline, teamwork, and competitive dedication. Every member contributes to the strength and success of our clan.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="card rule-card">
+      <h2>⚔️ 1. WEEKLY CLAN REQUIREMENTS</h2>
+      <ul>
+        <li>Maintain a minimum of 20,000 Clan War Points per week, unless exempted by clan leadership.</li>
+        <li>Participate in Clan Wars and contribute to securing clan nodes.</li>
+        <li>Grind assigned nodes until weekly objectives are complete.</li>
+        <li>Members unable to meet requirements must notify clan leadership in advance.</li>
+        <li>Consistently inactive members or those who fail to meet clan requirements may lose their active roster position.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>🎯 2. DAILY ACTIVITY &amp; BONUS POINTS</h2>
+      <ul>
+        <li>Log in daily and complete your required 3 matches to receive the 200% Clan War Points Bonus.</li>
+        <li>Play alongside clan members whenever possible to receive the 50% team bonus.</li>
+        <li>Take advantage of the 30% Clan Key Goal bonus.</li>
+        <li>Take advantage of the 20% Battle Pass bonus.</li>
+        <li>Stay consistent throughout the Clan War season.</li>
+        <li>Every match counts. Don't waste your daily opportunities.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>🤝 3. TEAMWORK &amp; SQUAD ORGANIZATION</h2>
+      <ul>
+        <li>Team up with fellow clan members to maximize Clan War Points.</li>
+        <li>Keep player stacks organized with 2–3 clan members to optimize point contributions.</li>
+        <li>Find teammates around your skill level for better coordination and performance.</li>
+        <li>Use voice communication whenever possible.</li>
+        <li>Help newer and less experienced members improve their gameplay.</li>
+        <li>Work together to maximize team performance and clan progression.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>🗣️ 4. FOLLOW THE CHAIN OF COMMAND</h2>
+      <ul>
+        <li>Follow instructions from assigned War Leads and clan leadership.</li>
+        <li>Respect node assignments and strategic decisions.</li>
+        <li>Do not interfere with another team's assigned objectives.</li>
+        <li>Leadership and War Leads have authority over Clan War organization.</li>
+        <li>Questions or disagreements should be handled respectfully through the proper channels.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>🏆 5. CLAN WAR EXPECTATIONS</h2>
+      <ul>
+        <li>Prioritize assigned Clan War nodes.</li>
+        <li>Maintain pressure on active objectives until instructed otherwise.</li>
+        <li>Coordinate attacks with your squad.</li>
+        <li>Members are responsible for checking #Warplans and following the latest directions from @WarLeads.</li>
+        <li>Never abandon an assigned objective without notifying your War Lead.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>💀 6. CLAN IDENTITY &amp; COMPETITIVE CONDUCT</h2>
+      <ul>
+        <li>The official §уи clan tag is mandatory for all clan members. Unless approved by a @Vice</li>
+        <li>All members must display the official §уи tag in their Call of Duty: Mobile in-game name.</li>
+        <li>Represent SHADOW*SYNDICATE with pride and professionalism.</li>
+        <li>Cheating, hacking, exploiting, or intentionally sabotaging matches is strictly prohibited.</li>
+        <li>Treat all clanmates with respect.</li>
+        <li>Never deliberately undermine another member's contributions.</li>
+        <li>Support the clan even when the competition gets difficult.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>📢 7. COMMUNICATION &amp; PARTICIPATION</h2>
+      <ul>
+        <li>Check Discord announcements regularly.</li>
+        <li>Stay informed about Clan War strategies, assignments, and updates.</li>
+        <li>Respond to leadership when your participation is needed.</li>
+        <li>Communicate absences or personal circumstances that may affect your activity.</li>
+        <li>Participate in clan events and organized team activities.</li>
+      </ul>
+    </div>
+
+    <div class="card rule-card">
+      <h2>⚠️ 8. ACCOUNTABILITY &amp; ENFORCEMENT</h2>
+      <ul>
+        <li>
+          <strong>Failure to meet clan expectations may result in:</strong>
+          <ul class="sub-list">
+            <li>Verbal or written warnings.</li>
+            <li>Temporary removal from competitive squads.</li>
+            <li>Demotion or loss of clan privileges.</li>
+            <li>Removal from the active roster.</li>
+            <li>Permanent removal from SHADOW*SYNDICATE for repeated or serious violations.</li>
+          </ul>
+        </li>
+        <li>Clan leadership reserves the right to review individual circumstances, grant exemptions when appropriate, and make final roster decisions.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <div class="card standard">
+      <h2>💜⚡ THE SYNDICATE STANDARD ⚡💜</h2>
+      <div class="motto">20K MINIMUM. DAILY GRIND. TEAMWORK. DISCIPLINE.</div>
+      <p>We don't just join a clan to wear a tag. We join to contribute, compete, and dominate together.</p>
+      <p>Every member matters. Every point counts. Every battle is an opportunity to strengthen the Syndicate.</p>
+      <div class="closer">🔥 WE ARE THE SHADOW. WE OWN THE NIGHT. 🔥</div>
+      <div class="signoff">SHADOW*SYNDICATE</div>
+      <div class="signoff" style="color:var(--neon);">PLAY. CONNECT. DOMINATE.</div>
+    </div>
+
+    <div class="bottom-nav">
+      <a class="btn btn-outline" href="/">← Back to Home</a>
+      <a class="btn" href="casual-rules.html">🎮 Casual Clan Rules →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>SHADOW*SYNDICATE • Wars first. Established '25. Legendary every season.</p>
+    <p style="margin-top:0.3rem;">Leaderboard ranked. 10,000 to sit wars.</p>
+  </footer>
+</body>
+</html>
