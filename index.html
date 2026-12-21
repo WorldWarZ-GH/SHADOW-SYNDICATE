@@ -53,6 +53,11 @@
     .pill { padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 0.85rem; }
     .pill.active { background: var(--gold); color: #111; border-color: var(--gold); }
     .brief { font-family: ui-monospace, monospace; font-size: 0.85rem; background: #0c0d1a; padding: 1rem; border-radius: 10px; border: 1px solid var(--border); white-space: pre-wrap; margin-top: 1rem; }
+    a.rules-link { display: block; color: inherit; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    a.rules-link:hover, a.rules-link:focus-visible { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 28px rgba(245,215,110,0.12); outline: none; }
+    a.rules-link.casual:hover, a.rules-link.casual:focus-visible { border-color: var(--neon); box-shadow: 0 10px 28px rgba(34,211,238,0.12); }
+    .view-cue { display: inline-block; margin-top: 0.9rem; color: var(--gold); font-weight: 600; font-size: 0.92rem; }
+    a.rules-link.casual .view-cue { color: var(--neon); }
     footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.88rem; }
     .social a { color: var(--gold); margin: 0 0.4rem; text-decoration: none; }
   </style>
@@ -258,15 +263,26 @@ No note yet.</div>
   </section>
 
   <section id="rules">
+    <div style="font-size:0.75rem; letter-spacing:0.12em; color:var(--neon); margin-bottom:0.4rem;">CLAN RULES &amp; REQUIREMENTS</div>
     <h2>Clan Rules</h2>
-    <div class="card">
-      <ol style="padding-left:1.2rem;">
-        <li>Respect teammates — no toxicity.</li>
-        <li>Show up for Clan Wars.</li>
-        <li>No cheating or boosting.</li>
-        <li>Rep the clan tag properly.</li>
-        <li>Communicate in matches.</li>
-      </ol>
+    <p style="color:var(--muted); margin-bottom:1.25rem; max-width:640px;">Know the standard before you step in. Tap a card to read the full rules for each team.</p>
+    <div class="grid">
+      <a class="card desk-card rules-link" href="rules.html">
+        <div style="font-size:1.4rem; margin-bottom:0.4rem;">⚔️</div>
+        <div style="font-size:0.75rem; color:var(--muted);">COMPETITIVE TEAM</div>
+        <h3 style="color:var(--gold);">Rules &amp; Requirements for Competitive Team</h3>
+        <p><strong>20K weekly minimum.</strong></p>
+        <p style="color:var(--muted); margin-top:0.5rem;">The full 8-part official competitive clan rules: weekly requirements, daily bonuses, teamwork, chain of command, and enforcement.</p>
+        <span class="view-cue">View Rules →</span>
+      </a>
+      <a class="card desk-card casual rules-link" href="casual-rules.html">
+        <div style="font-size:1.4rem; margin-bottom:0.4rem;">🎮</div>
+        <div style="font-size:0.75rem; color:var(--muted);">CASUAL CLAN</div>
+        <h3 style="color:var(--gold);">Casual</h3>
+        <p><strong>5K weekly minimum.</strong></p>
+        <p style="color:var(--muted); margin-top:0.5rem;">Casual clan rules &amp; expectations: enjoy the game, stay active, and stay part of the family.</p>
+        <span class="view-cue">View Rules →</span>
+      </a>
     </div>
   </section>
 
