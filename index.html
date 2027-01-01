@@ -117,7 +117,7 @@
         <div class="lead-icon">🛡️</div>
         <div>
           <div style="font-size:0.75rem; color:var(--muted);">1ST VICE MASTER</div>
-          <h3 style="color:var(--gold);">Wanna Wenie</h3>
+          <h3 style="color:var(--gold);">WEENE GФD</h3>
           <p style="color:var(--muted); font-size:0.9rem;">First vice. Holds the sheet with the master.</p>
         </div>
       </div>
@@ -139,6 +139,45 @@
       </div>
     </div>
   </section>
+          </div>
+      </div>
+      <div class="card lead-card">
+        <div class="lead-icon">🛡️</div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--muted);">Captain</div>
+          <h3 style="color:var(--gold);">KatChaos</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Overseer of Recruitment & Public Engagement</p>
+        </div>
+      </div>
+    </div>
+</section>
+</div>
+      </div>
+      <div class="card lead-card">
+        <div class="lead-icon">🛡️</div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--muted);">Commander</div>
+          <h3 style="color:var(--gold);">Veil</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Head of Recruitment & 1st War Lead</p>
+        </div>
+      </div>
+    </div>
+</section>
+</div>
+      </div>
+      <div class="card lead-card">
+        <div class="lead-icon">🛡️</div>
+        <div>
+          <div style="font-size:0.75rem; color:var(--muted);">Lieutenant Commander</div>
+          <h3 style="color:var(--gold);">Graze</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">2nd Head of Recruitment & 2nd War Lead</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+
+  
 
   <section id="desks">
     <div style="font-size:0.75rem; letter-spacing:0.12em; color:var(--neon); margin-bottom:0.4rem;">THREE DESKS, ONE NAME</div>
@@ -147,15 +186,15 @@
       <div class="card desk-card">
         <div style="font-size:1.4rem; margin-bottom:0.4rem;">⚔</div>
         <div style="font-size:0.75rem; color:var(--muted);">PRIORITY</div>
-        <h3 style="color:var(--gold);">Clan Wars</h3>
+        <h3 style="color:var(--gold);">Clan Wars Competitive Team</h3>
         <p><strong>Wars sit first on the sheet.</strong></p>
-        <p style="color:var(--muted); margin-top:0.5rem;">Leaderboard ranked only. Clear 10,000 points and show up when the war is called. No tourists in the lineup.</p>
+        <p style="color:var(--muted); margin-top:0.5rem;">Leaderboard ranked. Clear 20,000 points and show up when the War Plans are called. No tourists in the lineup.</p>
       </div>
       <div class="card desk-card casual">
         <div style="font-size:1.4rem; margin-bottom:0.4rem;">👥</div>
-        <div style="font-size:0.75rem; color:var(--muted);">OPEN SEAT</div>
+        <div style="font-size:0.75rem; color:var(--muted);">OPEN SEAT @5K points</div>
         <h3 style="color:var(--gold);">Casual</h3>
-        <p><strong>Play without the tax.</strong></p>
+        <p><strong>Play for fun. Be apart of the Movement.</strong></p>
         <p style="color:var(--muted); margin-top:0.5rem;">Same banner, no gate. Night queues and people who want the name without a war obligation. Cross 10k and the wars sheet opens.</p>
       </div>
       <div class="card desk-card creators">
@@ -183,7 +222,7 @@
 
   <section id="community">
     <h2>Our Discord Community</h2>
-    <p style="color:var(--muted); margin-bottom:1rem;">Active community with 110+ members. Channels for applications, promotions, announcements, and more.</p>
+    <p style="color:var(--muted); margin-bottom:1rem;">Active community with 150+ members. Channels for applications, roles, rank, level, achievements, announcements, and more.</p>
     <div class="gallery">
       <img src="images/discord-sneakpeek.jpg" alt="Discord sneak peek">
       <img src="images/button-expand.jpg" alt="Expand the Syndicate">
@@ -287,8 +326,8 @@ No note yet.</div>
   </section>
 
   <footer>
-    <p>SHADOW*SYNDICATE • Wars first. Established '25. Legendary every season.</p>
-    <p style="margin-top:0.3rem;">Leaderboard ranked. 10,000 to sit wars.</p>
+    <p>SHADOW*SYNDICATE • Clan Wars first. Established '25. Legendary every season.</p>
+    <p style="margin-top:0.3rem;">Leaderboard ranked. 20,000 to sit Wars Comp Team.</p>
   </footer>
 
   <script>
@@ -312,7 +351,7 @@ No note yet.</div>
       const points = document.getElementById('points').value || '0';
       const note = document.getElementById('note').value || 'No note yet.';
       const pts = parseInt(points) || 0;
-      const gate = pts >= 10000 ? '10,000 clears the gate. You can sit Clan Wars.' : 'Under 10,000 — Casual desk is open.';
+      const gate = pts >= 20000 ? '20,000 clears the gate. You can sit Clan Wars.' : 'Under 20,000 — Casual desk is open.';
       document.getElementById('gate-msg').textContent = '✓ ' + gate;
       document.getElementById('brief').textContent =
 `SHADOW*SYNDICATE // APPLICATION
@@ -325,7 +364,7 @@ EST          '25
 RECORD       LEGENDARY EVERY SEASON
 STANDING     LEADERBOARD RANKED
 GATE         ${desk === 'CREATORS' ? 'CREATOR DESK · OPEN' : desk}
-STANDARD     10,000 TO RANK · WARS FIRST
+STANDARD     5K Casual · 20K TO RANK for COMP Team · CLAN WARS FIRST
 
 ${note}`;
     }
